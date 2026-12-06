@@ -36,6 +36,8 @@ export type LiquidGlassCarouselProps = {
   glow?: number
   /** play the entrance (rise, glass on, grow) */
   entry?: boolean
+  /** continuous stream speed in px/sec (0 disables auto-scroll) */
+  autoScrollSpeed?: number
   className?: string
   onActiveChange?: (index: number) => void
 }
@@ -159,10 +161,29 @@ type EngineOpts = {
   rim: number
   glow: number
   entry: boolean
+  getAutoScrollSpeed?: () => number
   onActiveChange(i: number): void
   onFocusChange(focused: boolean): void
   onEntryDone(done: boolean): void
   onError(): void
+}
+
+function downscaleTextureImage(tex: THREE.Texture, maxDim = 768) {
+  const img = tex.image as HTMLImageElement | HTMLCanvasElement | undefined
+  if (!img || !('width' in img) || !img.width || !img.height) return
+  const maxSide = Math.max(img.width, img.height)
+  if (maxSide <= maxDim) return
+  const scale = maxDim / maxSide
+  const w = Math.max(1, Math.round(img.width * scale))
+  const h = Math.max(1, Math.round(img.height * scale))
+  const offscreen = document.createElement('canvas')
+  offscreen.width = w
+  offscreen.height = h
+  const ctx = offscreen.getContext('2d')
+  if (!ctx) return
+  ctx.drawImage(img, 0, 0, w, h)
+  tex.image = offscreen
+  tex.needsUpdate = true
 }
 
 function createEngine(host: HTMLDivElement, label: HTMLDivElement | null, o: EngineOpts): Engine | null {
@@ -213,6 +234,7 @@ function createEngine(host: HTMLDivElement, label: HTMLDivElement | null, o: Eng
         tex.anisotropy = renderer.capabilities.getMaxAnisotropy()
         tex.colorSpace = THREE.SRGBColorSpace
         if (!m.locked && tex.image) m.aspect = tex.image.width / tex.image.height
+        downscaleTextureImage(tex)
         m.tex = tex
         layout()
         if (!moved) target = current = centreOf(0)
@@ -707,14 +729,26 @@ function createEngine(host: HTMLDivElement, label: HTMLDivElement | null, o: Eng
   let raf = 0
   let visible = false
   let activeIndex = -1
+  let lastFrameAt = performance.now()
   function frame() {
     if (!alive) return
     if (!visible || document.hidden) return void (raf = 0)
+    const now = performance.now()
+    const dtSec = Math.min(0.05, Math.max(0, (now - lastFrameAt) / 1000))
+    lastFrameAt = now
+    const scrollRate = o.getAutoScrollSpeed?.() ?? 0
+    if (scrollRate > 0 && !dragging && !focus.active && !entering && !growing && !rm && !pending) {
+      const hoverFactor = inside ? 0.16 : 1
+      target += scrollRate * dtSec * hoverFactor
+      moved = true
+      snapped = true
+      settledAt = now
+    }
     if (!dragging) {
       target += velocity
       velocity *= 0.865
       if (Math.abs(velocity) < 0.05) velocity = 0
-      if (!snapped && !focus.active && performance.now() - settledAt > 120) {
+      if (!snapped && !focus.active && scrollRate <= 0 && now - settledAt > 120) {
         target = centreOf(nearestK(current))
         snapped = true
       }
@@ -865,6 +899,16 @@ function createEngine(host: HTMLDivElement, label: HTMLDivElement | null, o: Eng
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
+function isDarkHex(hex: string): boolean {
+  const clean = hex.replace('#', '').trim()
+  if (clean.length !== 3 && clean.length !== 6) return true
+  const full = clean.length === 3 ? clean.replace(/./g, (c) => c + c) : clean
+  const r = parseInt(full.slice(0, 2), 16)
+  const g = parseInt(full.slice(2, 4), 16)
+  const b = parseInt(full.slice(4, 6), 16)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 140
+}
+
 export default function LiquidGlassCarousel({
   items = DEFAULT_ITEMS,
   panelHeight = 450,
@@ -876,6 +920,7 @@ export default function LiquidGlassCarousel({
   rim = 1,
   glow = 4.2,
   entry = true,
+  autoScrollSpeed = 0,
   className = '',
   onActiveChange,
 }: LiquidGlassCarouselProps) {
@@ -890,9 +935,13 @@ export default function LiquidGlassCarousel({
   const [failed, setFailed] = useState(false)
   const id = useId()
   const onActive = useRef(onActiveChange)
+  const autoScrollRef = useRef(autoScrollSpeed)
   useEffect(() => {
     onActive.current = onActiveChange
   }, [onActiveChange])
+  useEffect(() => {
+    autoScrollRef.current = autoScrollSpeed
+  }, [autoScrollSpeed])
 
   useEffect(() => {
     const host = hostRef.current
@@ -909,6 +958,7 @@ export default function LiquidGlassCarousel({
       rim,
       glow,
       entry,
+      getAutoScrollSpeed: () => autoScrollRef.current,
       onActiveChange: (i) => {
         setActive(i)
         onActive.current?.(i)
@@ -934,6 +984,7 @@ export default function LiquidGlassCarousel({
 
   const item = items[active] ?? items[0]
   const fallback = failed || items.length === 0
+  const dark = isDarkHex(background)
 
   return (
     <div
@@ -961,7 +1012,9 @@ export default function LiquidGlassCarousel({
           }
         }
       }}
-      className={`relative h-full min-h-[320px] w-full overflow-hidden text-grey outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-grey/20 ${className}`}
+      className={`relative h-full min-h-[320px] w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset ${
+        dark ? 'text-zinc-100 focus-visible:ring-white/25' : 'text-zinc-900 focus-visible:ring-black/20'
+      } ${className}`}
       style={{ background }}
     >
       <p id={id} className="sr-only">
@@ -976,7 +1029,7 @@ export default function LiquidGlassCarousel({
         <ul className="absolute inset-0 flex snap-x snap-mandatory items-center gap-4 overflow-x-auto px-5">
           {items.map((it, i) => (
             <li key={`${it.src}-${i}`} className="w-56 shrink-0 snap-center">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-grey/5">
+              <div className="relative aspect-[3/4] overflow-hidden rounded-xl bg-black/5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={it.src} alt={it.title} className="h-full w-full object-cover" />
               </div>
@@ -993,7 +1046,9 @@ export default function LiquidGlassCarousel({
           <div
             ref={labelRef}
             aria-hidden
-            className="pointer-events-none absolute top-0 left-0 z-20 rounded-full bg-grey px-4 py-2 text-[11px] font-semibold tracking-[0.18em] text-black uppercase"
+            className={`pointer-events-none absolute top-0 left-0 z-20 rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase shadow-sm ${
+              dark ? 'bg-zinc-100 text-zinc-900' : 'bg-zinc-900 text-white'
+            }`}
           >
             View
           </div>
@@ -1003,7 +1058,9 @@ export default function LiquidGlassCarousel({
             onClick={() => engine.current?.closeFocus()}
             aria-label="Close focused item"
             tabIndex={focused ? 0 : -1}
-            className="absolute top-[4.5%] right-[4%] z-20 flex min-h-11 items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition-opacity duration-300"
+            className={`absolute top-[4.5%] right-[4%] z-20 flex min-h-11 items-center gap-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition-opacity duration-300 cursor-pointer ${
+              dark ? 'text-white' : 'text-zinc-900'
+            }`}
             style={{ opacity: focused ? 1 : 0, pointerEvents: focused ? 'auto' : 'none' }}
           >
             Close
@@ -1012,11 +1069,15 @@ export default function LiquidGlassCarousel({
             </svg>
           </button>
           <div className={`absolute inset-x-[4%] bottom-[3%] z-10 items-end justify-between ${focused ? 'hidden' : 'flex'}`}>
-            <Arrow dir="prev" disabled={!ready} onClick={() => engine.current?.previous()} />
-            <p className="pb-3 font-mono text-[11px] tracking-[0.18em] text-grey/50 tabular-nums">
+            <Arrow dir="prev" dark={dark} disabled={!ready} onClick={() => engine.current?.previous()} />
+            <p
+              className={`pb-3 font-mono text-[11px] tracking-[0.18em] tabular-nums ${
+                dark ? 'text-zinc-400' : 'text-zinc-500'
+              }`}
+            >
               {pad(active + 1)} / {pad(items.length)}
             </p>
-            <Arrow dir="next" disabled={!ready} onClick={() => engine.current?.next()} />
+            <Arrow dir="next" dark={dark} disabled={!ready} onClick={() => engine.current?.next()} />
           </div>
         </>
       )}
@@ -1024,14 +1085,28 @@ export default function LiquidGlassCarousel({
   )
 }
 
-function Arrow({ dir, disabled, onClick }: { dir: 'prev' | 'next'; disabled: boolean; onClick: () => void }) {
+function Arrow({
+  dir,
+  dark,
+  disabled,
+  onClick,
+}: {
+  dir: 'prev' | 'next'
+  dark: boolean
+  disabled: boolean
+  onClick: () => void
+}) {
   return (
     <button
       type="button"
       aria-label={dir === 'prev' ? 'Previous item' : 'Next item'}
       disabled={disabled}
       onClick={onClick}
-      className="flex size-11 items-center justify-center rounded-full border border-grey/15 bg-grey/8 text-grey backdrop-blur transition-colors hover:bg-grey hover:text-black disabled:opacity-40 disabled:hover:bg-grey/8 disabled:hover:text-grey"
+      className={`flex size-11 items-center justify-center rounded-full border backdrop-blur transition-colors cursor-pointer disabled:opacity-40 ${
+        dark
+          ? 'border-white/20 bg-white/10 text-white hover:bg-white hover:text-zinc-900 disabled:hover:bg-white/10 disabled:hover:text-white'
+          : 'border-zinc-900/15 bg-zinc-900/5 text-zinc-900 hover:bg-zinc-900 hover:text-white disabled:hover:bg-zinc-900/5 disabled:hover:text-zinc-900'
+      }`}
     >
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="size-4">
         {dir === 'prev' ? <path d="M13 8H3m4-4-4 4 4 4" /> : <path d="M3 8h10M9 4l4 4-4 4" />}

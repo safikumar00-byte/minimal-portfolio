@@ -2,7 +2,6 @@
 
 import { BrandFolderPreview } from "@/components/ui/BrandFolderPreview";
 import { DesktopCarousel } from "@/components/ui/DesktopCarousel";
-import InfiniteGraphicGallery from "@/components/infinite-graphic-gallery";
 import {
   LiveAppLogoPreview,
   MARK_KARYOTICA,
@@ -40,12 +39,7 @@ export type ProjectItem = {
 };
 
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
-  {
-    title: "Graphic design",
-    tags: ["Brand identity", "Campaigns", "Social media"],
-    categories: ["design"],
-    preview: "liquid-carousel",
-  },
+
   {
     slug: turboPaisaProject.slug,
     title: turboPaisaProject.title,
@@ -111,9 +105,9 @@ export function ProjectPreview({
   disableInnerLinks?: boolean;
 }) {
   const { preview: kind } = project;
-  if (kind === "liquid-carousel") {
-    return <InfiniteGraphicGallery />;
-  }
+  // if (kind === "liquid-carousel") {
+  //   return <LiquidGraphicGallery />;
+  // }
 
   if (kind === "turbopaisa") {
     return (
