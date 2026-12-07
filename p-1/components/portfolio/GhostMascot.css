@@ -1,146 +1,57 @@
 .ghost-mascot {
-  position: relative;
   width: var(--ghost-size);
   height: var(--ghost-size);
+  position: relative;
   display: grid;
   place-items: center;
-  border-radius: 50%;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.ghost-mascot__shadow {
-  position: absolute;
-  bottom: 7%;
-  width: 58%;
-  height: 10%;
-  border-radius: 50%;
-  background: rgba(36, 35, 31, 0.16);
-  filter: blur(5px);
-  animation: ghost-shadow-float 2.8s ease-in-out infinite;
+.ghost-mascot__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 10px 14px rgba(36, 35, 31, 0.11));
 }
 
-.ghost-mascot__body {
-  position: absolute;
-  inset: 8%;
-  bottom: 12%;
-  border: 1.5px solid rgba(36, 35, 31, 0.1);
-  border-radius: 48% 48% 38% 38%;
-  background:
-    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.95), transparent 18%),
-    radial-gradient(circle at 68% 65%, rgba(109, 152, 90, 0.09), transparent 32%),
-    linear-gradient(145deg, #fff 0%, #f1f1ed 100%);
-  box-shadow:
-    0 18px 32px rgba(36, 35, 31, 0.14),
-    inset 0 0 18px rgba(36, 35, 31, 0.04);
-  clip-path: polygon(
-    0 12%,
-    8% 5%,
-    20% 1%,
-    35% 0,
-    50% 2%,
-    65% 0,
-    80% 4%,
-    92% 12%,
-    100% 25%,
-    100% 78%,
-    86% 72%,
-    73% 92%,
-    58% 78%,
-    43% 94%,
-    28% 78%,
-    14% 92%,
-    0 79%
-  );
-  animation: ghost-float 2.8s ease-in-out infinite;
-}
-
-.ghost-mascot__body::before,
-.ghost-mascot__body::after {
-  position: absolute;
-  inset: -5%;
-  border-radius: inherit;
-  content: "";
-  opacity: 0.28;
-  background-image:
-    radial-gradient(circle, rgba(36, 35, 31, 0.2) 0 1px, transparent 1.5px);
-  background-size: 8px 8px;
-  mask-image: linear-gradient(to bottom, transparent 10%, #000 70%);
-}
-
-.ghost-mascot__body::after {
-  opacity: 0.12;
-  transform: scale(1.04) rotate(7deg);
-  background-size: 13px 13px;
-}
-
-.ghost-mascot__eye {
-  position: absolute;
-  top: 38%;
-  z-index: 2;
-  width: 18%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #24231f;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.ghost-mascot__eye--left {
-  left: 27%;
-}
-
-.ghost-mascot__eye--right {
-  right: 27%;
+.ghost-mascot__float {
+  transform-origin: 64px 72px;
+  animation: ghost-mascot-float 2.8s ease-in-out infinite;
 }
 
 .ghost-mascot__pupil {
-  position: absolute;
-  top: 38%;
-  left: 38%;
-  width: 26%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 90ms linear;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 70ms linear;
 }
 
-.ghost-mascot__mouth {
-  position: absolute;
-  left: 50%;
-  bottom: 24%;
-  z-index: 2;
-  width: 12%;
-  height: 6%;
-  border-right: 1.5px solid #24231f;
-  border-bottom: 1.5px solid #24231f;
-  border-radius: 0 0 9px 0;
-  transform: translateX(-50%) rotate(45deg);
-  opacity: 0.72;
+.ghost-mascot__shadow {
+  transform-origin: center;
+  animation: ghost-mascot-shadow 2.8s ease-in-out infinite;
 }
 
-@keyframes ghost-float {
+@keyframes ghost-mascot-float {
   0%, 100% {
     transform: translateY(0) rotate(-1deg);
   }
   50% {
-    transform: translateY(-7%) rotate(1deg);
+    transform: translateY(-5px) rotate(1deg);
   }
 }
 
-@keyframes ghost-shadow-float {
+@keyframes ghost-mascot-shadow {
   0%, 100% {
-    transform: scaleX(1);
     opacity: 0.14;
   }
   50% {
-    transform: scaleX(0.78);
     opacity: 0.08;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ghost-mascot__body,
+  .ghost-mascot__float,
   .ghost-mascot__shadow {
     animation: none;
   }
