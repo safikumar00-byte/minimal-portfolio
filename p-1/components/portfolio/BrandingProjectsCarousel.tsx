@@ -1,7 +1,13 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+  type MouseEvent as ReactMouseEvent,
+} from "react";
 import {
   BRANDING_PROJECTS,
   type BrandingProject,
@@ -17,171 +23,246 @@ type BrandingProjectsCarouselProps = {
   ) => void;
 };
 
-type CarouselState = {
-  index: number;
-  maxIndex: number;
-  offset: number;
-  maxOffset: number;
-  stride: number;
-};
+const VISIBLE_PROJECTS = BRANDING_PROJECTS.slice(0, 7);
+const TICKS_PER_SLIDE = 7;
+const TICK_COUNT = (VISIBLE_PROJECTS.length - 1) * TICKS_PER_SLIDE + 1;
 
-const INITIAL_CAROUSEL_STATE: CarouselState = {
-  index: 0,
-  maxIndex: 0,
-  offset: 0,
-  maxOffset: 0,
-  stride: 0,
-};
+function bump(distance: number, sigma: number) {
+  return Math.exp(-(distance * distance) / (2 * sigma * sigma));
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, value));
+}
 
 export default function BrandingProjectsCarousel({
   onOpen,
 }: BrandingProjectsCarouselProps) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [carousel, setCarousel] = useState(INITIAL_CAROUSEL_STATE);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(
+    Math.floor(VISIBLE_PROJECTS.length / 2),
+  );
+  const dragRef = useRef({
+    down: false,
+    moved: false,
+    startX: 0,
+    startIndex: 0,
+  });
 
   useEffect(() => {
-    const viewport = viewportRef.current;
-    const track = trackRef.current;
-    if (!viewport || !track) return;
-
-    const measure = () => {
-      const firstSlide = track.querySelector<HTMLElement>(
-        ".branding-project-slide",
-      );
-      if (!firstSlide) return;
-
-      const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-      const stride = firstSlide.getBoundingClientRect().width + gap;
-      const maxOffset = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      const maxIndex = stride > 0 ? Math.ceil(maxOffset / stride) : 0;
-
-      setCarousel((current) => {
-        const index = Math.min(current.index, maxIndex);
-        const offset = index === maxIndex ? maxOffset : index * stride;
-        if (
-          current.index === index &&
-          current.maxIndex === maxIndex &&
-          current.offset === offset &&
-          current.maxOffset === maxOffset &&
-          current.stride === stride
-        ) {
-          return current;
-        }
-
-        return { index, maxIndex, offset, maxOffset, stride };
-      });
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(viewport);
-    observer.observe(track);
-    return () => observer.disconnect();
+    rootRef.current?.setAttribute("data-count", String(VISIBLE_PROJECTS.length));
   }, []);
 
-  const move = (direction: -1 | 1) => {
-    setCarousel((current) => {
-      const index = Math.max(
-        0,
-        Math.min(current.index + direction, current.maxIndex),
-      );
-      const offset =
-        index === current.maxIndex
-          ? current.maxOffset
-          : Math.min(index * current.stride, current.maxOffset);
-      return { ...current, index, offset };
-    });
+  const moveTo = (index: number) => {
+    setActiveIndex(clamp(index, 0, VISIBLE_PROJECTS.length - 1));
   };
 
-  const trackStyle = {
-    transform: `translate3d(-${carousel.offset}px, 0, 0)`,
-  } as CSSProperties;
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || event.button === 0) {
+      dragRef.current = {
+        down: true,
+        moved: false,
+        startX: event.clientX,
+        startIndex: activeIndex,
+      };
+    }
+  };
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag.down) return;
+    const distance = event.clientX - drag.startX;
+    if (Math.abs(distance) > 4) {
+      drag.moved = true;
+      rootRef.current?.setAttribute("data-dragging", "");
+    }
+  };
+
+  const handlePointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (!drag.down) return;
+    drag.down = false;
+    rootRef.current?.removeAttribute("data-dragging");
+    if (drag.moved) {
+      const distance = event.clientX - drag.startX;
+      moveTo(drag.startIndex - Math.round(distance / Math.max(180, stageRef.current?.clientWidth ? stageRef.current.clientWidth / 5 : 180)));
+    }
+  };
+
+  const scaleAt = (distance: number) => 0.55 + 0.45 * bump(distance, 0.76);
+  const widths = VISIBLE_PROJECTS.map((_, index) =>
+    scaleAt(index - activeIndex),
+  );
+  const gap = 0.028;
+  const offsets = [0];
+  for (let index = 1; index < VISIBLE_PROJECTS.length; index += 1) {
+    offsets[index] =
+      offsets[index - 1] +
+      (widths[index - 1] + widths[index]) / 2 +
+      gap;
+  }
+  const anchorIndex = clamp(
+    Math.floor(activeIndex),
+    0,
+    VISIBLE_PROJECTS.length - 2,
+  );
+  const anchor = offsets[anchorIndex];
+
+  const handleCardClick = (
+    event: ReactMouseEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (dragRef.current.moved) {
+      dragRef.current.moved = false;
+      return;
+    }
+    if (index !== activeIndex) {
+      moveTo(index);
+      return;
+    }
+    onOpen(
+      VISIBLE_PROJECTS[index],
+      event.currentTarget.getBoundingClientRect(),
+      event.currentTarget,
+    );
+  };
 
   return (
-    <div className="branding-carousel">
-      <div className="branding-carousel-window" ref={viewportRef}>
-        <div
-          className="branding-carousel-track"
-          ref={trackRef}
-          style={trackStyle}
-        >
-          {BRANDING_PROJECTS.map((project) => (
-            <article className="branding-project-slide" key={project.slug}>
-              <button
-                type="button"
-                className="branding-project-open"
-                style={
-                  {
-                    "--branding-project-background": project.heroBackground,
-                  } as CSSProperties
-                }
-                aria-label={`Open ${project.name} brand case study`}
-                aria-haspopup="dialog"
-                onClick={(event) =>
-                  onOpen(
-                    project,
-                    event.currentTarget.getBoundingClientRect(),
-                    event.currentTarget,
-                  )
-                }
+    <div
+      ref={rootRef}
+      className="velox-wave-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Brand identity showcase"
+      data-edge-fade="true"
+      data-ruler="true"
+      data-count={VISIBLE_PROJECTS.length}
+      data-sound="false"
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          moveTo(activeIndex + 1);
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          moveTo(activeIndex - 1);
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          moveTo(0);
+        } else if (event.key === "End") {
+          event.preventDefault();
+          moveTo(VISIBLE_PROJECTS.length - 1);
+        }
+      }}
+    >
+      <div
+        ref={stageRef}
+        className="velox-wave-carousel__stage"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
+        <ul className="velox-wave-carousel__track">
+          {VISIBLE_PROJECTS.map((project, index) => {
+            const distance = Math.abs(index - activeIndex);
+            const opacity = 1 - clamp((distance - 2.4) / 1.2, 0, 1);
+            const slideStyle = {
+              transform: `translateX(${(
+                (offsets[index] - anchor) *
+                100
+              ).toFixed(2)}%) scale(${widths[index].toFixed(4)})`,
+              opacity: opacity.toFixed(3),
+              zIndex: 100 - Math.round(distance * 10),
+              visibility: opacity < 0.01 ? "hidden" : "visible",
+            } as CSSProperties;
+
+            return (
+              <li
+                className="velox-wave-carousel__slide"
+                key={project.slug}
+                style={slideStyle}
               >
-                <Image
-                  src={project.cover.src}
-                  alt={project.cover.alt}
-                  fill
-                  sizes="(max-width: 760px) 80vw, (max-width: 1440px) 32vw, 390px"
-                  className="branding-project-cover"
-                  style={{ objectFit: project.cover.fit ?? "cover" }}
-                />
-                <span
-                  className="branding-project-image-shade"
-                  aria-hidden="true"
-                />
-                <span className="branding-project-copy">
-                  <span>{project.discipline}</span>
-                  <span
-                    className="branding-project-name"
-                    role="heading"
-                    aria-level={3}
-                  >
+                <button
+                  className="velox-wave-carousel__card"
+                  type="button"
+                  aria-current={index === activeIndex ? "true" : undefined}
+                  aria-label={project.name}
+                  onClick={(event) => handleCardClick(event, index)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="velox-wave-carousel__image"
+                    src={project.cover.src}
+                    alt=""
+                    width="1120"
+                    height="841"
+                    draggable="false"
+                  />
+                  <span className="velox-wave-carousel__title">
                     {project.name}
                   </span>
-                </span>
-              </button>
-            </article>
-          ))}
-        </div>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
       </div>
 
       <div
-        className="branding-carousel-controls"
-        role="group"
-        aria-label="Branding project navigation"
+        className="velox-wave-carousel__indicator"
+        style={
+          {
+            "--ruler": `${TICK_COUNT * 8 - 6}px`,
+          } as CSSProperties
+        }
       >
-        <span aria-live="polite">
-          {String(
-            Math.min(carousel.index + 1, BRANDING_PROJECTS.length),
-          ).padStart(2, "0")}{" "}
-          / {String(BRANDING_PROJECTS.length).padStart(2, "0")}
-        </span>
-        <button
-          type="button"
-          aria-label="Previous branding projects"
-          disabled={carousel.index === 0}
-          onClick={() => move(-1)}
-        >
-          <span aria-hidden="true">←</span>
-        </button>
-        <button
-          type="button"
-          aria-label="Next branding projects"
-          disabled={carousel.index >= carousel.maxIndex}
-          onClick={() => move(1)}
-        >
-          <span aria-hidden="true">→</span>
-        </button>
+        <div className="velox-wave-carousel__ruler" aria-hidden="true">
+          {Array.from({ length: TICK_COUNT }, (_, index) => {
+            const isMark = index % TICKS_PER_SLIDE === 0;
+            const crest = activeIndex * TICKS_PER_SLIDE;
+            const height =
+              9 +
+              17 * bump(index - crest, 2.1) +
+              (isMark ? 7 : 0);
+            const active = isMark
+              ? clamp(1 - Math.abs(index / TICKS_PER_SLIDE - activeIndex), 0, 1)
+              : 0;
+            return (
+              <span
+                key={index}
+                className={`velox-wave-carousel__tick${isMark ? " velox-wave-carousel__tick--mark" : ""}`}
+                style={
+                  {
+                    transform: `scaleY(${(height / 33).toFixed(4)})`,
+                    "--active": active.toFixed(3),
+                  } as CSSProperties
+                }
+              />
+            );
+          })}
+        </div>
+        <p className="velox-wave-carousel__label" aria-live="polite">
+          <span className="velox-wave-carousel__bracket" aria-hidden="true">
+            [
+          </span>
+          <span className="velox-wave-carousel__name">
+            {VISIBLE_PROJECTS[activeIndex].name}
+          </span>
+          <span className="velox-wave-carousel__bracket" aria-hidden="true">
+            ]
+          </span>
+        </p>
       </div>
+
+      <span
+        className="velox-wave-carousel__fade velox-wave-carousel__fade--start"
+        aria-hidden="true"
+      />
+      <span
+        className="velox-wave-carousel__fade velox-wave-carousel__fade--end"
+        aria-hidden="true"
+      />
     </div>
   );
 }
