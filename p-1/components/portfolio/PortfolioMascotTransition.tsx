@@ -59,7 +59,16 @@ export default function PortfolioMascotTransition() {
       className="portfolio-mascot-transition"
       aria-hidden="true"
     >
-      <GhostMascot size={128} interactive />
+      <GhostMascot
+        shape="ghost"
+        size={128}
+        state="idle"
+        shading="fabric"
+        hat="none"
+        glasses="none"
+        furLength={5}
+        interactive
+      />
     </div>
   );
 }
