@@ -1,0 +1,632 @@
+.ombry-root {
+  --om-page: #fff;
+  --om-ink: #4a1448;
+  --om-muted: #8a6689;
+  --om-rail: #dccedc;
+
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--om-page);
+  color: var(--om-ink);
+  font-family: var(--font-sans);
+  font-size: var(--type-ring);
+  font-weight: var(--weight-bold);
+  line-height: var(--line-height-ring);
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.ombry-root[data-theme="dark"] {
+  --om-page: #4a1448;
+  --om-ink: #fcf7fc;
+  --om-muted: #a78aa6;
+  --om-rail: #714670;
+}
+
+.ombry-root *,
+.ombry-root *::before,
+.ombry-root *::after {
+  box-sizing: border-box;
+}
+
+.ombry-root button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.ombry-root button:focus-visible {
+  outline: 2px solid var(--om-muted);
+  outline-offset: 3px;
+}
+
+/* 1. Canvas */
+.ombry-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  outline: none;
+  z-index: 1;
+}
+
+.ombry-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* 2. Print Numbers Layer */
+.ombry-numbers {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ombry-num {
+  position: fixed;
+  left: 0;
+  top: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--om-muted);
+  opacity: 0;
+  will-change: transform, opacity;
+  white-space: nowrap;
+}
+
+.ombry-num.is-front {
+  color: var(--om-ink);
+}
+
+/* 3. Project Section */
+.ombry-project {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+}
+
+.ombry-project-heading {
+  position: fixed;
+  left: 56%;
+  top: 27%;
+  margin: 0;
+}
+
+.ombry-project-no {
+  display: block;
+  color: var(--om-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ombry-project-title {
+  display: block;
+  margin-top: 4px;
+  color: var(--om-ink);
+}
+
+.ombry-project-facts {
+  position: fixed;
+  left: 56%;
+  top: 43%;
+  display: grid;
+  grid-template-columns: 148px auto;
+  column-gap: 24px;
+  row-gap: 2px;
+  margin: 0;
+}
+
+.ombry-fact-label {
+  color: var(--om-muted);
+}
+
+.ombry-fact-val {
+  color: var(--om-ink);
+}
+
+.ombry-project-note {
+  position: fixed;
+  left: 56%;
+  top: 64%;
+  max-width: 340px;
+  margin: 0;
+  text-transform: none;
+  font-weight: var(--weight-medium);
+  line-height: var(--line-height-ring-note);
+  color: var(--om-ink);
+}
+
+.ombry-note-line {
+  white-space: nowrap;
+}
+
+.ombry-project-back {
+  position: fixed;
+  left: 56%;
+  bottom: 28px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--om-ink);
+  pointer-events: auto;
+}
+
+.ombry-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.ombry-line {
+  display: block;
+  transform: translateY(105%);
+  will-change: transform;
+}
+
+/* 4. Thumbnail Row */
+.ombry-thumbs {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 12px;
+  will-change: transform;
+}
+
+.ombry-thumb {
+  width: 72px;
+  height: 54px;
+  display: block;
+  flex-shrink: 0;
+  background-color: #2b2029;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.55;
+  clip-path: inset(0 0 100% 0);
+  transition: opacity 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: clip-path, opacity;
+}
+
+.ombry-thumb.is-wanted {
+  opacity: 1;
+}
+
+.ombry-nav-host {
+  position: fixed;
+  inset: 18px 0 auto;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.ombry-nav-host > .pill-nav {
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.ombry-pill-brand {
+  color: var(--pn-strong);
+  font-family: var(--font-display);
+  font-size: var(--type-ring-brand);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.06em;
+}
+
+/* 6. Caption */
+.ombry-caption {
+  position: fixed;
+  right: 54px;
+  bottom: 33px;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  pointer-events: none;
+  color: var(--om-ink);
+}
+
+.ombry-counter {
+  word-spacing: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ombry-caption-title-wrap {
+  max-width: 34vw;
+  overflow: hidden;
+}
+
+.ombry-caption-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* 8. Hidden File Input */
+.ombry-file-input {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  clip: rect(0, 0, 0, 0);
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+}
+
+/* 9. Fallback Paragraph */
+.ombry-fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  margin: 0;
+  text-transform: none;
+  text-align: center;
+  color: var(--om-ink);
+}
+
+/* Responsive Rules — Strictly ordered per Section 19 (later rules win) */
+
+/* 1. Aspect >= 21/20 and width <= 1100 */
+@media (min-aspect-ratio: 21/20) and (max-width: 1100px) {
+  .ombry-root {
+    font-size: var(--type-ring-compact);
+  }
+
+  .ombry-caption {
+    right: 28px;
+    gap: 16px;
+  }
+
+  .ombry-project-heading,
+  .ombry-project-facts,
+  .ombry-project-note,
+  .ombry-project-back {
+    left: 53%;
+  }
+
+  .ombry-project-facts {
+    grid-template-columns: 84px auto;
+    column-gap: 16px;
+  }
+
+  .ombry-thumbs {
+    gap: 12px;
+  }
+
+  .ombry-thumb {
+    width: 72px;
+    height: 54px;
+  }
+}
+
+/* 2. Width >= 2100 and aspect >= 21/20 */
+@media (min-width: 2100px) and (min-aspect-ratio: 21/20) {
+  .ombry-root {
+    font-size: var(--type-ring-large);
+    line-height: var(--leading-ring-large);
+  }
+
+  .ombry-caption {
+    right: 3.2vw;
+    bottom: 2.3vw;
+    gap: 1.4vw;
+  }
+
+  .ombry-project-facts {
+    grid-template-columns: 9vw auto;
+  }
+
+  .ombry-project-note {
+    max-width: 24vw;
+    line-height: var(--leading-ring-note-large);
+  }
+
+  .ombry-project-back {
+    bottom: 2.1vw;
+    height: auto;
+    min-height: 24px;
+  }
+
+  .ombry-thumbs {
+    gap: 18px;
+  }
+
+  .ombry-thumb {
+    width: 120px;
+    height: 90px;
+  }
+}
+
+/* 3. Aspect >= 21/20 and (height <= 520 or width <= 860) */
+@media (min-aspect-ratio: 21/20) and (max-height: 520px),
+  (min-aspect-ratio: 21/20) and (max-width: 860px) {
+  .ombry-root {
+    font-size: var(--type-ring-small);
+    line-height: var(--line-height-ring-small);
+  }
+
+  .ombry-caption {
+    right: 20px;
+    bottom: 14px;
+    gap: 12px;
+  }
+
+  .ombry-project-body {
+    position: fixed;
+    left: 47%;
+    right: 16px;
+    top: 60px;
+    bottom: 46px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .ombry-project-heading,
+  .ombry-project-facts,
+  .ombry-project-note {
+    position: static;
+  }
+
+  .ombry-project-facts {
+    grid-template-columns: 62px auto;
+    column-gap: 12px;
+    row-gap: 0;
+  }
+
+  .ombry-project-note {
+    font-size: var(--type-ring-note);
+    line-height: var(--line-height-ring-small);
+    max-width: none;
+  }
+
+  .ombry-project-back {
+    left: 47%;
+    bottom: 10px;
+  }
+
+  .ombry-thumbs {
+    gap: 6px;
+  }
+
+  .ombry-thumb {
+    width: 48px;
+    height: 36px;
+  }
+}
+
+/* 4. Aspect <= 21/20 */
+@media (max-aspect-ratio: 21/20) {
+  .ombry-root {
+    font-size: var(--type-ring-compact);
+  }
+
+  .ombry-caption {
+    right: 24px;
+    bottom: 24px;
+    gap: 16px;
+  }
+
+  .ombry-project-body {
+    position: fixed;
+    left: 24px;
+    right: 24px;
+    bottom: 68px;
+    top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ombry-project-heading,
+  .ombry-project-facts,
+  .ombry-project-note {
+    position: static;
+  }
+
+  .ombry-project-facts {
+    grid-template-columns: 92px auto;
+    column-gap: 16px;
+    row-gap: 0;
+  }
+
+  .ombry-project-note {
+    max-width: none;
+  }
+
+  .ombry-project-back {
+    left: 24px;
+    bottom: 20px;
+  }
+
+  .ombry-thumbs {
+    gap: 8px;
+  }
+
+  .ombry-thumb {
+    width: 60px;
+    height: 45px;
+  }
+}
+
+/* 5. Aspect <= 21/20 and width <= 560 */
+@media (max-aspect-ratio: 21/20) and (max-width: 560px) {
+  .ombry-root {
+    font-size: var(--type-ring-small);
+    line-height: var(--line-height-ring-small);
+  }
+
+  .ombry-caption {
+    right: 16px;
+    bottom: 16px;
+    gap: 10px;
+  }
+
+  .ombry-project-body {
+    left: 16px;
+    right: 16px;
+    bottom: 56px;
+    gap: 12px;
+  }
+
+  .ombry-project-facts {
+    grid-template-columns: 70px auto;
+    column-gap: 12px;
+  }
+
+  .ombry-project-note {
+    font-size: var(--type-ring-note);
+    line-height: var(--line-height-ring-small);
+  }
+
+  .ombry-project-back {
+    left: 16px;
+    bottom: 12px;
+  }
+
+  .ombry-thumbs {
+    gap: 7px;
+  }
+
+  .ombry-thumb {
+    width: 52px;
+    height: 39px;
+  }
+}
+
+/* 6. Width <= 400, project open */
+@media (max-width: 400px) {
+  .ombry-root.is-project-open .ombry-caption-title-wrap {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ombry-root *,
+  .ombry-root *::before,
+  .ombry-root *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.ombry-root.ombry-is-embedded {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  overscroll-behavior: auto;
+}
+
+.ombry-root.ombry-is-embedded .ombry-canvas,
+.ombry-root.ombry-is-embedded .ombry-numbers,
+.ombry-root.ombry-is-embedded .ombry-project,
+.ombry-root.ombry-is-embedded .ombry-project-heading,
+.ombry-root.ombry-is-embedded .ombry-project-facts,
+.ombry-root.ombry-is-embedded .ombry-project-note,
+.ombry-root.ombry-is-embedded .ombry-project-back,
+.ombry-root.ombry-is-embedded .ombry-thumbs,
+.ombry-root.ombry-is-embedded .ombry-num,
+.ombry-root.ombry-is-embedded .ombry-nav-host,
+.ombry-root.ombry-is-embedded .ombry-wordmark,
+.ombry-root.ombry-is-embedded .ombry-caption,
+.ombry-root.ombry-is-embedded .ombry-file-input,
+.ombry-root.ombry-is-embedded .ombry-fallback,
+.ombry-root.ombry-is-embedded .ombry-project-body {
+  position: absolute;
+}
+
+.ombry-root.ombry-is-embedded .ombry-project-body {
+  inset: 0;
+}
+
+.ombry-root.ombry-is-embedded .ombry-nav-host,
+.ombry-root.ombry-is-embedded .ombry-wordmark {
+  top: 72px;
+}
+
+.ombry-root.ombry-is-embedded:not(.is-project-open) .ombry-canvas {
+  touch-action: pan-y;
+}
+
+@media (min-aspect-ratio: 21/20) and (max-height: 520px),
+  (min-aspect-ratio: 21/20) and (max-width: 860px) {
+  .ombry-root.ombry-is-embedded .ombry-project-body {
+    inset: 60px 16px 46px 47%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .ombry-root.ombry-is-embedded .ombry-project-heading,
+  .ombry-root.ombry-is-embedded .ombry-project-facts,
+  .ombry-root.ombry-is-embedded .ombry-project-note {
+    position: static;
+  }
+
+  .ombry-root.ombry-is-embedded .ombry-project-back {
+    left: 47%;
+    bottom: 10px;
+  }
+}
+
+@media (max-aspect-ratio: 21/20) {
+  .ombry-root.ombry-is-embedded .ombry-project-body {
+    inset: auto 24px 68px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ombry-root.ombry-is-embedded .ombry-project-heading,
+  .ombry-root.ombry-is-embedded .ombry-project-facts,
+  .ombry-root.ombry-is-embedded .ombry-project-note {
+    position: static;
+  }
+
+  .ombry-root.ombry-is-embedded .ombry-project-back {
+    left: 24px;
+    bottom: 20px;
+  }
+}
+
+@media (max-aspect-ratio: 21/20) and (max-width: 560px) {
+  .ombry-root.ombry-is-embedded .ombry-project-body {
+    inset: auto 16px 56px;
+    gap: 12px;
+  }
+
+  .ombry-root.ombry-is-embedded .ombry-project-back {
+    left: 16px;
+    bottom: 12px;
+  }
+}
