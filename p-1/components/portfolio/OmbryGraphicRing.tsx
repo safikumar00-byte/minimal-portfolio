@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { SiFigma, SiFramer, SiReact } from "react-icons/si";
 import useBodyScrollLock from "@/hooks/useBodyScrollLock";
 import {
   approach,
@@ -1906,6 +1907,24 @@ export default function OmbryGraphicRing({
         handleVisitorFiles(e.dataTransfer.files);
       }}
     >
+      <div className="ombry-stickers" aria-hidden="true">
+        <span className="ombry-sticker ombry-sticker--figma" title="Figma">
+          <SiFigma />
+        </span>
+        <span className="ombry-sticker ombry-sticker--spark" title="Creative spark">
+          ✦
+        </span>
+        <span className="ombry-sticker ombry-sticker--react" title="React">
+          <SiReact />
+        </span>
+        <span className="ombry-sticker ombry-sticker--palette" title="Graphic design">
+          🎨
+        </span>
+        <span className="ombry-sticker ombry-sticker--framer" title="Framer">
+          <SiFramer />
+        </span>
+      </div>
+
       {/* 1. WebGL2 Canvas */}
       <canvas
         ref={canvasRef}

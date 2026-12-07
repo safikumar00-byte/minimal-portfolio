@@ -16,6 +16,8 @@ import BrandingProjectsCarousel from "@/components/portfolio/BrandingProjectsCar
 import LandingPagesShowcase from "@/components/portfolio/LandingPagesShowcase";
 import { LANDING_PAGES } from "@/components/portfolio/landing-page-data";
 import ProductDetailsModal from "@/components/portfolio/ProductDetailsModal";
+import HeroMusicPlayer from "@/components/portfolio/HeroMusicPlayer";
+import ArjunaButton from "@/components/portfolio/ArjunaButton";
 import type { BrandingProject } from "@/components/portfolio/branding-projects";
 import {
   PROJECT_CASE_STUDIES,
@@ -357,13 +359,21 @@ export default function PortfolioHome() {
               </span>
             </Reveal>
             <Reveal className="home-hero-title" delay={100}>
-              <h1 id="home-title">Sunil Kumar</h1>
+              <div className="home-hero-name-row">
+                <h1 id="home-title">Sunil Kumar</h1>
+                <HeroMusicPlayer />
+              </div>
             </Reveal>
             <Reveal className="home-hero-bottom" delay={200}>
               <p>
                 I make digital products feel clear, useful, and human — from the
                 first sketch to the finished interface.
               </p>
+              <ArjunaButton
+                href="mailto:vsunilkumarvzg@gmail.com"
+                label="BOOK A CALL"
+                className="home-hero-cta"
+              />
             </Reveal>
           </section>
 
@@ -505,9 +515,11 @@ export default function PortfolioHome() {
                   Have a good problem to <em>solve?</em>
                 </h2>
               </div>
-              <a href="mailto:vsunilkumarvzg@gmail.com">
-                Let&apos;s talk <span aria-hidden="true">↗</span>
-              </a>
+              <ArjunaButton
+                href="mailto:vsunilkumarvzg@gmail.com"
+                label="LET'S TALK"
+                className="home-contact-cta"
+              />
             </Reveal>
           </section>
         </div>

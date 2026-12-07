@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import ArjunaButton from "@/components/portfolio/ArjunaButton";
 import "./OfflinePortfolioFooter.css";
 
 const CLIP_1080P =
@@ -584,6 +585,11 @@ export default function OfflinePortfolioFooter() {
 
         {/* Minimal Social Links Column (Nav links intentionally removed) */}
         <div className="offline-social-col">
+          <ArjunaButton
+            href="mailto:vsunilkumarvzg@gmail.com"
+            label="LET'S TALK"
+            className="offline-footer-cta"
+          />
           <h2
             className="offline-col-heading offline-rise"
             style={{ "--rise-delay": "120ms" } as React.CSSProperties}

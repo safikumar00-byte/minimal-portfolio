@@ -225,6 +225,26 @@
   justify-self: end;
 }
 
+.offline-footer-cta {
+  margin: 0 0 calc(34 * var(--u));
+  color: #ffffff;
+  transform: translateX(10px);
+}
+
+.offline-footer-cta .arjuna-button__bg {
+  background: #ffffff;
+  box-shadow:
+    0 16px 24px -14px rgba(255, 255, 255, 0.42),
+    0 6px 8px -5px rgba(255, 255, 255, 0.22),
+    inset 0 0 12px 6px rgba(10, 20, 38, 0.12);
+}
+
+.offline-footer-cta .arjuna-button__label,
+.offline-footer-cta .arjuna-button__hover-label,
+.offline-footer-cta .arjuna-button__plus {
+  color: #0d1626;
+}
+
 .offline-col-heading {
   margin: 0 0 calc(40 * var(--u));
   font-family: var(--font-display);
@@ -380,6 +400,11 @@
   .offline-social-col {
     grid-column: 1 / -1;
     justify-self: start;
+  }
+
+  .offline-footer-cta {
+    margin: 0 0 28px;
+    transform: none;
   }
 
   .offline-col-heading {

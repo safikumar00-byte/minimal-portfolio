@@ -247,6 +247,17 @@ button {
   margin: 34px 0 0 0px;
 }
 
+.home-hero-name-row {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(18px, 3vw, 44px);
+}
+
+.home-hero-name-row .hero-music-player {
+  margin-bottom: clamp(8px, 1.2vw, 18px);
+  flex: 0 1 368px;
+}
+
 .home-hero h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -273,6 +284,7 @@ button {
 
 .home-hero-bottom {
   align-items: flex-end;
+  gap: 32px;
 }
 
 .home-hero-bottom>p {
@@ -292,7 +304,7 @@ button {
   white-space: nowrap;
 }
 
-.home-hero-bottom a {
+.home-hero-bottom a:not(.arjuna-button) {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -300,8 +312,12 @@ button {
   transition: gap 220ms ease;
 }
 
-.home-hero-bottom a:hover {
+.home-hero-bottom a:not(.arjuna-button):hover {
   gap: 16px;
+}
+
+.home-hero-bottom>.arjuna-button {
+  flex: 0 0 260px;
 }
 
 .home-about,
@@ -2108,7 +2124,7 @@ button {
   max-width: 760px;
 }
 
-.contact-row>a {
+.contact-row>a:not(.arjuna-button) {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -2123,7 +2139,7 @@ button {
     gap 200ms ease;
 }
 
-.contact-row>a:hover {
+.contact-row>a:not(.arjuna-button):hover {
   gap: 18px;
   background: var(--ink);
   color: var(--paper);
@@ -2136,6 +2152,17 @@ button {
 }
 
 @media (max-width: 760px) {
+  .home-hero-name-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-hero-name-row .hero-music-player {
+    width: 100%;
+    max-width: 440px;
+    margin-bottom: 0;
+  }
+
   .project-details-panel.is-open {
     top: 8px;
     width: calc(100vw - 16px);
@@ -2246,6 +2273,10 @@ button {
     align-items: flex-start;
     flex-direction: column;
     gap: 22px;
+  }
+
+  .home-hero-bottom>.arjuna-button {
+    flex-basis: auto;
   }
 
   .home-hero-bottom div {
