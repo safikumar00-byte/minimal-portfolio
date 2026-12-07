@@ -65,19 +65,44 @@ const PROJECTS: PortfolioProject[] = [
     details: PROJECT_CASE_STUDIES["cvm-hrm"],
     screens: [
       {
-        src: "/projects/cvm-hrm/screen-01.jpg",
-        alt: "Core Volt Matrix HR dashboard",
-        title: "HR dashboard",
+        src: "/figma/cvm-hrms/screens/dashboard/cvm-hrms-dashboard-overview-default-01.jpg",
+        alt: "CVM HRM overview dashboard with attendance, quick actions, and metrics",
+        title: "Overview dashboard",
       },
       {
-        src: "/projects/cvm-hrm/screen-02.jpg",
-        alt: "Core Volt Matrix employee onboarding overview",
-        title: "Onboarding",
+        src: "/figma/cvm-hrms/screens/leave-management/cvm-hrms-leave-balances-dashboard-default-01.jpg",
+        alt: "CVM HRM leave management dashboard and request history",
+        title: "Leave management",
       },
       {
-        src: "/projects/cvm-hrm/screen-03.jpg",
-        alt: "Core Volt Matrix HR approvals queue",
-        title: "HR approvals",
+        src: "/figma/cvm-hrms/screens/attendance/cvm-hrms-attendance-overview-calendar-default-01.jpg",
+        alt: "CVM HRM attendance tracking and timesheet review",
+        title: "Attendance & timesheets",
+      },
+      {
+        src: "/figma/cvm-hrms/screens/employee-onboarding/cvm-hrms-onboarding-cohort-dashboard-default-01.jpg",
+        alt: "CVM HRM employee onboarding dashboard and progress tracker",
+        title: "Employee onboarding",
+      },
+      {
+        src: "/figma/cvm-hrms/screens/asset-management/cvm-hrms-assets-management-dashboard-01.jpg",
+        alt: "CVM HRM asset management and equipment allocation list",
+        title: "Asset management",
+      },
+      {
+        src: "/figma/cvm-hrms/screens/employee-management/cvm-hrms-team-department-roster-directory-01.jpg",
+        alt: "CVM HRM team directory and department management",
+        title: "Team directory",
+      },
+      {
+        src: "/figma/cvm-hrms/screens/employee-profile/cvm-hrms-employee-profile-overview-default-01.jpg",
+        alt: "CVM HRM employee self-service profile and details",
+        title: "Employee self-service",
+      },
+      {
+        src: "/figma/cvm-hrms/screens/approvals/cvm-hrms-approvals-central-hr-queue-01.jpg",
+        alt: "CVM HRM HR requests and approval workflow",
+        title: "HR requests",
       },
     ],
   },
@@ -92,19 +117,24 @@ const PROJECTS: PortfolioProject[] = [
     details: PROJECT_CASE_STUDIES.turbopaisa,
     screens: [
       {
-        src: "/projects/turbopaisa/screen-01.jpg",
-        alt: "TurboPaisa rewards dashboard",
-        title: "Rewards dashboard",
+        src: "/figma/turbopaisa/screens/home-dashboard/turbopaisa-home-rewards-dashboard-default-01.jpg",
+        alt: "TurboPaisa home screen with earning activities and offers",
+        title: "Home & offers",
       },
       {
-        src: "/projects/turbopaisa/screen-02.jpg",
-        alt: "TurboPaisa wallet balance and account overview",
-        title: "Wallet",
+        src: "/figma/turbopaisa/screens/wallet/turbopaisa-wallet-balance-default-01.jpg",
+        alt: "TurboPaisa wallet showing points and recent transactions",
+        title: "Points wallet",
       },
       {
-        src: "/projects/turbopaisa/screen-03.jpg",
-        alt: "TurboPaisa spin wheel game",
-        title: "Spin wheel",
+        src: "/figma/turbopaisa/screens/scratch-cards/turbopaisa-tasks-scratch-card-ready-01.jpg",
+        alt: "TurboPaisa scratch-card rewards screen",
+        title: "Scratch cards",
+      },
+      {
+        src: "/figma/turbopaisa/screens/referrals/turbopaisa-referrals-invite-hub-default-01.jpg",
+        alt: "TurboPaisa refer-and-earn screen",
+        title: "Refer & earn",
       },
     ],
   },
@@ -119,19 +149,29 @@ const PROJECTS: PortfolioProject[] = [
     details: PROJECT_CASE_STUDIES.credbuddha,
     screens: [
       {
-        src: "/projects/credbuddha/screen-01.jpg",
-        alt: "CredBuddha loan discovery dashboard",
-        title: "Loan discovery",
+        src: "/figma/credbuddha/screens/loan-discovery/credbuddha-loan-discovery-dashboard-feed-default-01.jpg",
+        alt: "CredBuddha home screen with loan categories and offers",
+        title: "Home",
       },
       {
-        src: "/projects/credbuddha/screen-02.jpg",
-        alt: "CredBuddha loan offers",
+        src: "/figma/credbuddha/screens/loan-discovery/credbuddha-loan-discovery-offers-default-02.jpg",
+        alt: "CredBuddha list of pre-approved loan offers",
         title: "Loan offers",
       },
       {
-        src: "/projects/credbuddha/screen-03.jpg",
-        alt: "CredBuddha approved loan outcome",
-        title: "Application outcome",
+        src: "/figma/credbuddha/screens/loan-application/credbuddha-loan-application-terms-selection-default-01.jpg",
+        alt: "CredBuddha apply-for-a-loan introduction screen",
+        title: "Apply for a loan",
+      },
+      {
+        src: "/figma/credbuddha/screens/loan-application/credbuddha-loan-application-personal-details-step-02.jpg",
+        alt: "CredBuddha first step of the loan application details form",
+        title: "Application details",
+      },
+      {
+        src: "/figma/credbuddha/screens/application-status/credbuddha-application-review-pending-01.jpg",
+        alt: "CredBuddha loan application pending review screen",
+        title: "Application status",
       },
     ],
   },
@@ -213,6 +253,9 @@ function ProjectCard({
       <article className={`project-card project-card--${project.slug}`}>
         <div
           className={`project-visual project-visual--${project.format} project-visual--${project.slug}`}
+          data-parallax
+          data-parallax-speed="0.055"
+          data-cursor="Read case study"
         >
           <div className="project-screen-stack">
             {project.screens.map((screen, screenIndex) => (
@@ -288,6 +331,7 @@ function ProjectCard({
             className="project-open-trigger"
             aria-label={`Open ${project.name} case study`}
             aria-haspopup="dialog"
+            data-cursor="Read case study"
             onClick={(event) =>
               onOpen(
                 project,
@@ -323,11 +367,48 @@ export default function PortfolioHome() {
       document.documentElement.classList.remove("has-motion-reveals");
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-parallax]"),
+    );
+    let frame = 0;
+    const state = new Map(
+      elements.map((element) => [element, 0]),
+    );
+
+    const update = () => {
+      const viewportHeight = window.innerHeight;
+      elements.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        const speed = Number(element.dataset.parallaxSpeed ?? "0.04");
+        const distance =
+          (rect.top + rect.height * 0.5 - viewportHeight * 0.5) * -speed;
+        const clamped = Math.max(-32, Math.min(32, distance));
+        const current = state.get(element) ?? 0;
+        const next = current + (clamped - current) * 0.12;
+        state.set(element, next);
+        element.style.setProperty("--parallax-y", `${next.toFixed(2)}px`);
+      });
+      frame = window.requestAnimationFrame(update);
+    };
+
+    frame = window.requestAnimationFrame(update);
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <>
       <header className="portfolio-header">
         <PillNav
-          logo={<span className="portfolio-monogram">SK</span>}
+          logo={
+            <span
+              className="portfolio-mascot-nav-anchor"
+              data-mascot-nav
+              aria-hidden="true"
+            />
+          }
           logoAlt="Sunil Kumar Reddy, back to top"
           logoHref="#top"
           items={NAV_ITEMS}
@@ -361,6 +442,11 @@ export default function PortfolioHome() {
             <Reveal className="home-hero-title" delay={100}>
               <div className="home-hero-name-row">
                 <h1 id="home-title">Sunil Kumar</h1>
+                <div
+                  className="home-hero-mascot-anchor"
+                  data-mascot-hero
+                  aria-hidden="true"
+                />
                 <HeroMusicPlayer />
               </div>
             </Reveal>
@@ -420,7 +506,10 @@ export default function PortfolioHome() {
                 and thoughtful applications.
               </p>
             </Reveal>
-            <Reveal className="branding-carousel-reveal" delay={100}>
+            <Reveal
+              className="branding-carousel-reveal"
+              delay={100}
+            >
               <BrandingProjectsCarousel
                 onOpen={(project, origin, opener) =>
                   setActiveProject({
@@ -443,6 +532,8 @@ export default function PortfolioHome() {
           className="home-graphic-section"
           id="graphic-design"
           aria-labelledby="graphic-title"
+          data-parallax
+          data-parallax-speed="0.025"
         >
           <Reveal className="section-heading">
             <div>
@@ -456,7 +547,7 @@ export default function PortfolioHome() {
               interactive ring. Drag to explore; select a print to see more.
             </p>
           </Reveal>
-          <div className="ombry-stage">
+          <div className="ombry-stage" data-cursor="Drag to explore">
             <OmbryGraphicRing embedded />
           </div>
         </section>

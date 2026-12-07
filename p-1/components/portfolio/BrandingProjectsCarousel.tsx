@@ -188,6 +188,7 @@ export default function BrandingProjectsCarousel({
                   type="button"
                   aria-current={index === activeIndex ? "true" : undefined}
                   aria-label={project.name}
+                  data-cursor={index === activeIndex ? "View branding" : "Explore brand"}
                   onClick={(event) => handleCardClick(event, index)}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}

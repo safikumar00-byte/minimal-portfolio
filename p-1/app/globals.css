@@ -91,9 +91,28 @@ body {
   margin: 0;
 }
 
+.portfolio-page {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 520ms ease;
+}
+
+.portfolio-page.is-ready {
+  opacity: 1;
+  visibility: visible;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
+}
+
+[data-parallax] {
+  --parallax-y: 0px;
+  transform: translate3d(0, var(--parallax-y), 0);
+  will-change: transform;
 }
 
 body {
@@ -1596,6 +1615,88 @@ button {
   line-height: var(--leading-detail-copy);
 }
 
+.project-details-solution,
+.project-details-story {
+  padding-top: 64px;
+}
+
+.project-details-solution-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.project-details-solution-grid article {
+  padding-top: 22px;
+  border-top: 1px solid #e8e6e0;
+}
+
+.project-details-solution-grid article h4 {
+  margin: 0 0 8px;
+  font-size: var(--type-detail-heading);
+  font-weight: var(--weight-medium);
+  letter-spacing: -0.025em;
+}
+
+.project-details-solution-grid article>p,
+.project-details-story>p {
+  max-width: 700px;
+  margin: 0 0 12px;
+  color: #65635c;
+  font-size: var(--type-body-small);
+  line-height: var(--leading-detail-copy);
+}
+
+.project-details-solution-grid article>p.project-details-solution-lead {
+  color: #3f3e38;
+  font-weight: var(--weight-medium);
+}
+
+.project-details-solution-images {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.project-details-solution-images--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.project-details-solution-images--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.project-details-solution-images figure {
+  margin: 0;
+}
+
+.project-details-solution-image {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #e8e6e0;
+  border-radius: 12px;
+  background: #f1f1ef;
+}
+
+.project-details-solution-images--2 .project-details-solution-image {
+  aspect-ratio: 16 / 10;
+}
+
+.project-details-solution-images figcaption {
+  margin-top: 8px;
+  color: #77756e;
+  font-size: var(--type-ui);
+}
+
+.project-details-story small {
+  display: block;
+  margin-top: 14px;
+  color: #77756e;
+  font-size: var(--type-ui);
+  line-height: var(--leading-detail-copy);
+}
+
 .project-details-meta {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2468,6 +2569,11 @@ button {
   }
 
   .project-details-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-details-solution-images--2,
+  .project-details-solution-images--3 {
     grid-template-columns: 1fr;
   }
 

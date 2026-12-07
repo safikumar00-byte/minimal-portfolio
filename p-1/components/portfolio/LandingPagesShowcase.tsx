@@ -210,6 +210,9 @@ export default function LandingPagesShowcase() {
           role="region"
           aria-label="Landing page previews. Hover or focus to pause the marquee."
           ref={marqueeRef}
+          data-cursor="Explore page"
+          data-parallax
+          data-parallax-speed="0.035"
         >
           <div className="landing-preview-marquee">
             <div

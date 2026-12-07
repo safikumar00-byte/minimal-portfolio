@@ -292,6 +292,100 @@ export default function ProductDetailsModal({
                 </section>
               )}
 
+            {project.details.solution &&
+              project.details.solution.blocks.length > 0 && (
+                <section
+                  className="project-details-solution"
+                  aria-labelledby="project-solution-title"
+                >
+                  <div className="project-details-section-heading">
+                    <p className="project-details-eyebrow">The solution</p>
+                    <h3 id="project-solution-title">
+                      {project.details.solution.lead ?? "Product experience"}
+                    </h3>
+                  </div>
+                  <div className="project-details-solution-grid">
+                    {project.details.solution.blocks.map((block) => (
+                      <article key={block.subheading ?? block.lead}>
+                        {block.subheading && <h4>{block.subheading}</h4>}
+                        {block.lead && <p className="project-details-solution-lead">{block.lead}</p>}
+                        {block.body.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                        {block.images && block.images.length > 0 && (
+                          <div
+                            className={`project-details-solution-images project-details-solution-images--${block.images.length}`}
+                          >
+                            {block.images.map((image) => (
+                              <figure key={image.src}>
+                                <div className="project-details-solution-image">
+                                  <Image
+                                    src={image.src}
+                                    alt={image.alt}
+                                    fill
+                                    sizes={
+                                      block.images!.length === 1
+                                        ? "84vw"
+                                        : "(max-width: 760px) 84vw, 30vw"
+                                    }
+                                    style={{
+                                      objectFit:
+                                        project.format === "desktop"
+                                          ? "cover"
+                                          : "contain",
+                                    }}
+                                  />
+                                </div>
+                                <figcaption>{image.title}</figcaption>
+                              </figure>
+                            ))}
+                          </div>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+            {project.details.behindTheBuild &&
+              project.details.behindTheBuild.paragraphs.length > 0 && (
+                <section
+                  className="project-details-story"
+                  aria-labelledby="project-build-title"
+                >
+                  <div className="project-details-section-heading">
+                    <p className="project-details-eyebrow">Behind the build</p>
+                    <h3 id="project-build-title">
+                      {project.details.behindTheBuild.lead ?? "Process"}
+                    </h3>
+                  </div>
+                  {project.details.behindTheBuild.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {project.details.behindTheBuild.note && (
+                    <small>{project.details.behindTheBuild.note}</small>
+                  )}
+                </section>
+              )}
+
+            {project.details.reflection &&
+              project.details.reflection.paragraphs.length > 0 && (
+                <section
+                  className="project-details-story project-details-reflection"
+                  aria-labelledby="project-reflection-title"
+                >
+                  <div className="project-details-section-heading">
+                    <p className="project-details-eyebrow">Reflection</p>
+                    <h3 id="project-reflection-title">
+                      {project.details.reflection.lead ?? "What I learned"}
+                    </h3>
+                  </div>
+                  {project.details.reflection.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </section>
+              )}
+
             {project.details.deliverables &&
               project.details.deliverables.length > 0 && (
                 <section
