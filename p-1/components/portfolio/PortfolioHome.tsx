@@ -21,6 +21,7 @@ import {
   PROJECT_CASE_STUDIES,
   type ProjectCaseStudyDetails,
 } from "@/components/portfolio/project-details";
+import { ShowcaseBento } from "@/registry/ui/showcase-bento";
 
 type ProjectScreen = {
   src: string;
@@ -51,6 +52,33 @@ const NAV_ITEMS: PillNavItem[] = [
 ];
 
 const PROJECTS: PortfolioProject[] = [
+  {
+    slug: "cvm-hrm",
+    name: "Core Volt Matrix",
+    discipline: "Web platform · Enterprise",
+    description:
+      "An HR platform bringing team operations, onboarding, and approvals into one clear workspace.",
+    tags: ["Product design", "HRMS", "Web app"],
+    format: "desktop",
+    details: PROJECT_CASE_STUDIES["cvm-hrm"],
+    screens: [
+      {
+        src: "/projects/cvm-hrm/screen-01.jpg",
+        alt: "Core Volt Matrix HR dashboard",
+        title: "HR dashboard",
+      },
+      {
+        src: "/projects/cvm-hrm/screen-02.jpg",
+        alt: "Core Volt Matrix employee onboarding overview",
+        title: "Onboarding",
+      },
+      {
+        src: "/projects/cvm-hrm/screen-03.jpg",
+        alt: "Core Volt Matrix HR approvals queue",
+        title: "HR approvals",
+      },
+    ],
+  },
   {
     slug: "turbopaisa",
     name: "TurboPaisa",
@@ -102,33 +130,6 @@ const PROJECTS: PortfolioProject[] = [
         src: "/projects/credbuddha/screen-03.jpg",
         alt: "CredBuddha approved loan outcome",
         title: "Application outcome",
-      },
-    ],
-  },
-  {
-    slug: "cvm-hrm",
-    name: "Core Volt Matrix",
-    discipline: "Web platform · Enterprise",
-    description:
-      "An HR platform bringing team operations, onboarding, and approvals into one clear workspace.",
-    tags: ["Product design", "HRMS", "Web app"],
-    format: "desktop",
-    details: PROJECT_CASE_STUDIES["cvm-hrm"],
-    screens: [
-      {
-        src: "/projects/cvm-hrm/screen-01.jpg",
-        alt: "Core Volt Matrix HR dashboard",
-        title: "HR dashboard",
-      },
-      {
-        src: "/projects/cvm-hrm/screen-02.jpg",
-        alt: "Core Volt Matrix employee onboarding overview",
-        title: "Onboarding",
-      },
-      {
-        src: "/projects/cvm-hrm/screen-03.jpg",
-        alt: "Core Volt Matrix HR approvals queue",
-        title: "HR approvals",
       },
     ],
   },
@@ -487,18 +488,8 @@ export default function PortfolioHome() {
                 </h2>
               </div>
             </Reveal>
-            <Reveal className="about-copy">
-              <p>
-                I&apos;m Sunil, a multidisciplinary designer working across
-                product design, visual communication, and front-end development.
-                I enjoy turning complex workflows into experiences people can
-                understand and trust.
-              </p>
-              <p>
-                My work spans fintech, enterprise tools, and brand-led digital
-                experiences. I bring the same care to the big picture and the
-                small details.
-              </p>
+            <Reveal className="about-bento-reveal" delay={100}>
+              <ShowcaseBento className="rounded-xl" />
             </Reveal>
           </section>
 
