@@ -71,6 +71,153 @@
   cursor: grabbing;
 }
 
+.ombry-stickers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ombry-sticker {
+  position: absolute;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid rgba(74, 20, 72, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    0 12px 28px rgba(74, 20, 72, 0.12),
+    inset 0 1px rgba(255, 255, 255, 0.9);
+  color: #4a1448;
+  font-size: 27px;
+  line-height: 1;
+  text-transform: none;
+  transform-origin: center;
+  animation: ombry-sticker-float 5.5s ease-in-out infinite;
+  backdrop-filter: blur(8px);
+}
+
+.ombry-sticker svg {
+  width: 27px;
+  height: 27px;
+}
+
+.ombry-sticker--figma {
+  top: 18%;
+  left: 8%;
+  transform: rotate(-11deg);
+  animation-delay: -1.2s;
+}
+
+.ombry-sticker--spark {
+  top: 11%;
+  right: 14%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #f4df72;
+  color: #4a1448;
+  font-size: 24px;
+  transform: rotate(9deg);
+  animation-delay: -3.4s;
+}
+
+.ombry-sticker--react {
+  right: 7%;
+  bottom: 24%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #087ea4;
+  transform: rotate(8deg);
+  animation-delay: -2.1s;
+}
+
+.ombry-sticker--palette {
+  left: 12%;
+  bottom: 14%;
+  width: 52px;
+  height: 52px;
+  transform: rotate(7deg);
+  animation-delay: -4.2s;
+}
+
+.ombry-sticker--framer {
+  top: 44%;
+  right: 13%;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  color: #0055ff;
+  transform: rotate(-7deg);
+  animation-delay: -0.6s;
+}
+
+.ombry-root.is-project-open .ombry-stickers {
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+@keyframes ombry-sticker-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+@media (max-width: 760px) {
+  .ombry-sticker {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    font-size: 21px;
+  }
+
+  .ombry-sticker svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .ombry-sticker--figma {
+    top: 16%;
+    left: 5%;
+  }
+
+  .ombry-sticker--spark {
+    top: 13%;
+    right: 7%;
+    width: 38px;
+    height: 38px;
+  }
+
+  .ombry-sticker--react {
+    right: 4%;
+    bottom: 19%;
+    width: 48px;
+    height: 48px;
+  }
+
+  .ombry-sticker--palette {
+    left: 5%;
+    bottom: 16%;
+  }
+
+  .ombry-sticker--framer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ombry-sticker {
+    animation: none;
+  }
+}
+
 /* 2. Print Numbers Layer */
 .ombry-numbers {
   position: fixed;

@@ -1,0 +1,47 @@
+.ghost-mascot {
+  width: var(--ghost-size);
+  height: var(--ghost-size);
+  position: relative;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ghost-mascot__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px rgba(20, 20, 26, 0.1));
+}
+
+.ghost-mascot__body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ghost-mascot-float 3.2s ease-in-out infinite;
+}
+
+.ghost-mascot__pupils {
+  transform: translate(var(--pupil-x, 0px), var(--pupil-y, 0px));
+  transition: transform 90ms ease-out;
+}
+
+@keyframes ghost-mascot-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghost-mascot__body {
+    animation: none;
+  }
+
+  .ghost-mascot__pupils {
+    transition: none;
+  }
+}

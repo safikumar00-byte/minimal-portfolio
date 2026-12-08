@@ -1,0 +1,223 @@
+.arjuna-button {
+  position: relative;
+  display: grid;
+  width: 260px;
+  height: 64px;
+  place-items: center;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: #fff;
+  font: 600 18px/1.2 var(--font-sans);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arjuna-button *,
+.arjuna-button *::before,
+.arjuna-button *::after {
+  box-sizing: border-box;
+}
+
+.arjuna-button__bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 66px;
+  translate: -50% -50%;
+  border-radius: 1000px;
+  background: #000;
+  box-shadow:
+    0 16px 20px -12px rgba(0, 0, 0, 0.38),
+    0 6px 6px -4px rgba(0, 0, 0, 0.25),
+    inset 0 0 12px 6px rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arjuna-button__mask {
+  position: relative;
+  height: 50px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.arjuna-button__label {
+  display: flex;
+  height: 50px;
+  align-items: center;
+  white-space: nowrap;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arjuna-button__overlay {
+  position: absolute;
+  inset: 7px 0;
+  pointer-events: none;
+}
+
+.arjuna-button__circle {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 25px);
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 83px;
+  opacity: 0;
+  filter: blur(5px);
+  overflow: hidden;
+  transition:
+    left 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    right 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    filter 220ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arjuna-button__avatar {
+  background: linear-gradient(145deg, #c6ef7b, #6d985a);
+  color: #17200f;
+  font-size: 12px;
+  font-weight: 800;
+  transform: translateX(-98px) rotate(-180deg);
+}
+
+.arjuna-button__you {
+  background: #fff;
+  color: #000;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transform: translateX(98px) rotate(180deg);
+}
+
+.arjuna-button__plus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(16px);
+  transition:
+    opacity 180ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arjuna-button__hover-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  visibility: hidden;
+  white-space: nowrap;
+  transform: translate(82px, -50%);
+  opacity: 0;
+}
+
+.arjuna-button__hover-label > span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-20px);
+  filter: blur(2px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 500ms ease;
+}
+
+.arjuna-button__hover-label > span:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.arjuna-button[data-state="start"] .arjuna-button__bg,
+.arjuna-button[data-state="end"] .arjuna-button__bg {
+  transform: scale(1.05);
+}
+
+.arjuna-button[data-state="start"] .arjuna-button__label,
+.arjuna-button[data-state="end"] .arjuna-button__label {
+  transform: translateY(-60px);
+}
+
+.arjuna-button[data-state="start"] .arjuna-button__avatar,
+.arjuna-button[data-state="end"] .arjuna-button__avatar {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(-39.9px) rotate(0);
+}
+
+.arjuna-button[data-state="start"] .arjuna-button__you,
+.arjuna-button[data-state="end"] .arjuna-button__you {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateX(39.9px) rotate(0);
+}
+
+.arjuna-button[data-state="start"] .arjuna-button__plus,
+.arjuna-button[data-state="end"] .arjuna-button__plus {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.arjuna-button[data-state="start"] .arjuna-button__hover-label {
+  visibility: visible;
+  opacity: 0;
+}
+
+.arjuna-button[data-state="end"] .arjuna-button__hover-label {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(
+    calc(var(--arjuna-end-offset, -82px) + 82px),
+    -50%
+  );
+  transition:
+    opacity 180ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arjuna-button[data-state="end"] .arjuna-button__hover-label > span {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+
+.arjuna-button[data-state="end"] .arjuna-button__avatar {
+  transform:
+    translateX(calc(var(--arjuna-end-offset, -82px) + 25px))
+    rotate(0);
+}
+
+.arjuna-button[data-state="end"] .arjuna-button__you {
+  transform:
+    translateX(calc(var(--arjuna-end-offset, -82px) + 49px))
+    rotate(0);
+}
+
+.arjuna-button[data-state="end"] .arjuna-button__plus {
+  transform:
+    translate(-50%, -50%)
+    translateX(calc(var(--arjuna-end-offset, -82px) + 37px));
+}
+
+.arjuna-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arjuna-button__bg,
+  .arjuna-button__label,
+  .arjuna-button__circle,
+  .arjuna-button__plus,
+  .arjuna-button__hover-label,
+  .arjuna-button__hover-label > span {
+    transition-duration: 0.01ms;
+  }
+}
