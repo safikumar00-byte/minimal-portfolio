@@ -17,6 +17,10 @@ type ProjectDetailsModalProject = {
   discipline: string;
   format: "mobile" | "desktop" | "brand";
   heroBackground?: string;
+  thumbnail?: {
+    src: string;
+    alt: string;
+  };
   screens: {
     src: string;
     alt: string;
@@ -75,9 +79,8 @@ export default function ProductDetailsModal({
 
     isClosingRef.current = true;
     setIsExpanded(false);
-    const closeDelay = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches
+    const closeDelay = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
       ? 0
       : 680;
     closeTimerRef.current = window.setTimeout(onClose, closeDelay);
@@ -110,10 +113,9 @@ export default function ProductDetailsModal({
 
       if (event.key !== "Tab") return;
 
-      const focusableElements =
-        panelRef.current?.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
-        );
+      const focusableElements = panelRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
       if (!focusableElements?.length) return;
 
       const firstElement = focusableElements[0];
@@ -213,7 +215,16 @@ export default function ProductDetailsModal({
               className={`project-details-hero-screens project-details-hero-screens--${project.format}`}
               aria-hidden="true"
             >
-              {project.screens.map((screen, index) => (
+              {project.thumbnail ? (
+                <Image
+                  src={project.thumbnail.src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 760px) 84vw, 760px"
+                  style={{ objectFit: "contain" }}
+                />
+              ) : (
+                project.screens.map((screen, index) => (
                 <div
                   className="project-details-hero-screen"
                   key={screen.src}
@@ -228,7 +239,8 @@ export default function ProductDetailsModal({
                     style={{ objectFit: screen.fit ?? "contain" }}
                   />
                 </div>
-              ))}
+                ))
+              )}
             </div>
             <div className="project-details-hero-title">
               <p>Selected work / Case study</p>
@@ -308,7 +320,11 @@ export default function ProductDetailsModal({
                     {project.details.solution.blocks.map((block) => (
                       <article key={block.subheading ?? block.lead}>
                         {block.subheading && <h4>{block.subheading}</h4>}
-                        {block.lead && <p className="project-details-solution-lead">{block.lead}</p>}
+                        {block.lead && (
+                          <p className="project-details-solution-lead">
+                            {block.lead}
+                          </p>
+                        )}
                         {block.body.map((paragraph) => (
                           <p key={paragraph}>{paragraph}</p>
                         ))}
@@ -359,9 +375,11 @@ export default function ProductDetailsModal({
                       {project.details.behindTheBuild.lead ?? "Process"}
                     </h3>
                   </div>
-                  {project.details.behindTheBuild.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+                  {project.details.behindTheBuild.paragraphs.map(
+                    (paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ),
+                  )}
                   {project.details.behindTheBuild.note && (
                     <small>{project.details.behindTheBuild.note}</small>
                   )}
@@ -439,6 +457,25 @@ export default function ProductDetailsModal({
                 ))}
               </div>
             </section>
+
+            {project.details.prototypeUrl && (
+              <section
+                className="project-details-prototype"
+                aria-labelledby="project-prototype-title"
+              >
+                <div className="project-details-section-heading">
+                  <p className="project-details-eyebrow">Interactive prototype</p>
+                  <h3 id="project-prototype-title">Explore the product</h3>
+                </div>
+                <iframe
+                  className="project-details-prototype-frame"
+                  src={project.details.prototypeUrl}
+                  title={`${project.name} interactive prototype`}
+                  loading="lazy"
+                  allowFullScreen
+                />
+              </section>
+            )}
 
             {project.details.figmaUrl && (
               <a

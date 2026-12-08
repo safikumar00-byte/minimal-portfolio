@@ -40,6 +40,7 @@ export type ProjectCaseStudyDetails = {
   typeLabel?: string;
   galleryEyebrow?: string;
   galleryTitle?: string;
+  prototypeUrl?: string;
   figmaUrl?: string;
   ctaLabel?: string;
 };
@@ -337,5 +338,7 @@ export const PROJECT_CASE_STUDIES: Record<string, ProjectCaseStudyDetails> = {
     },
     figmaUrl:
       "https://www.figma.com/design/QHz9fHEgbZqwUJKJR6N8ab/CVM-HRM?node-id=374-16318",
+    prototypeUrl:
+      "https://embed.figma.com/proto/QHz9fHEgbZqwUJKJR6N8ab/CVM-HRM?node-id=39-10478&p=f&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=39%3A10478&embed-host=share",
   },
 };

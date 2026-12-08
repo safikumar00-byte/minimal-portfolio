@@ -35,9 +35,12 @@ export default function ArjunaButton({
     void document.fonts?.ready.then(measure);
   }, [label]);
 
-  useEffect(() => () => {
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    },
+    [],
+  );
 
   const activate = () => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);

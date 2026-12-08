@@ -36,6 +36,7 @@ import {
   LuSmartphone,
   LuNetwork,
 } from "react-icons/lu";
+import ArjunaButton from "@/components/portfolio/ArjunaButton";
 
 type ShowcaseBentoProps = {
   className?: string;
@@ -89,12 +90,11 @@ const technologies: readonly [string, IconType][] = [
 export function ShowcaseBento({ className = "" }: ShowcaseBentoProps) {
   return (
     <div className={`showcase-bento ${className}`}>
-      <h3 className="showcase-bento__heading">
-        Built for Work That <em>Moves</em>
-      </h3>
-
       <article className="showcase-bento__card showcase-bento__card--makers">
-        <div className="showcase-bento__mosaic" aria-label="Selected portfolio previews">
+        <div
+          className="showcase-bento__mosaic"
+          aria-label="Selected portfolio previews"
+        >
           {Array.from({ length: 15 }, (_, index) => {
             const imageIndex = index % 3;
             const image = mosaicImages[imageIndex];
@@ -105,24 +105,19 @@ export function ShowcaseBento({ className = "" }: ShowcaseBentoProps) {
                 className={`showcase-bento__mosaic-tile${showImage ? " has-image" : ""}`}
                 key={index}
               >
-                {showImage && (
-                  <Image
-                    src={image}
-                    alt=""
-                    fill
-                    sizes="76px"
-                  />
-                )}
+                {showImage && <Image src={image} alt="" fill sizes="76px" />}
               </div>
             );
           })}
         </div>
+
         <div className="showcase-bento__makers-copy">
-          <p>Get to know the designer</p>
-          <a href="mailto:vsunilkumarvzg@gmail.com">
-            <span className="showcase-bento__mail-icon" aria-hidden="true">@</span>
-            Start a conversation
-          </a>
+          {/* <p>Get to know the designer</p> */}
+          <ArjunaButton
+            href="mailto:vsunilkumarvzg@gmail.com"
+            label="LET'S TALK"
+            className="home-contact-cta w-full"
+          />
         </div>
       </article>
 
@@ -138,7 +133,10 @@ export function ShowcaseBento({ className = "" }: ShowcaseBentoProps) {
       <div className="showcase-bento__right">
         <article className="showcase-bento__card showcase-bento__card--tools">
           <span>Tools I use</span>
-          <div className="showcase-bento__tool-list" aria-label="Design and development tools">
+          <div
+            className="showcase-bento__tool-list"
+            aria-label="Design and development tools"
+          >
             {designTools.map(([name, Icon]) => (
               <i key={name} title={name} aria-label={name}>
                 <Icon aria-hidden="true" />
@@ -150,8 +148,8 @@ export function ShowcaseBento({ className = "" }: ShowcaseBentoProps) {
         <article className="showcase-bento__card showcase-bento__card--featured">
           <h4>Core Volt Matrix</h4>
           <blockquote>
-            “A clear HR workspace that brings team operations, onboarding,
-            and approvals into one focused experience.”
+            “A clear HR workspace that brings team operations, onboarding, and
+            approvals into one focused experience.”
           </blockquote>
           <p>
             <strong>Sunil Kumar Reddy</strong> / Product Designer
@@ -166,7 +164,10 @@ export function ShowcaseBento({ className = "" }: ShowcaseBentoProps) {
 
       <article className="showcase-bento__card showcase-bento__card--technologies">
         <p>Frameworks &amp; technologies</p>
-        <div className="showcase-bento__technology-list" aria-label="Frameworks and technologies">
+        <div
+          className="showcase-bento__technology-list"
+          aria-label="Frameworks and technologies"
+        >
           {technologies.map(([name, Icon]) => (
             <i key={name} title={name} aria-label={name}>
               <Icon aria-hidden="true" />

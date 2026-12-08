@@ -12,6 +12,7 @@ import {
 import OmbryGraphicRing from "@/components/portfolio/OmbryGraphicRing";
 import OfflinePortfolioFooter from "@/components/portfolio/OfflinePortfolioFooter";
 import PillNav, { type PillNavItem } from "@/components/portfolio/PillNav";
+import GhostMascot from "@/components/portfolio/GhostMascot";
 import BrandingProjectsCarousel from "@/components/portfolio/BrandingProjectsCarousel";
 import LandingPagesShowcase from "@/components/portfolio/LandingPagesShowcase";
 import { LANDING_PAGES } from "@/components/portfolio/landing-page-data";
@@ -38,6 +39,7 @@ type PortfolioProject = {
   description: string;
   tags: string[];
   format: "mobile" | "desktop";
+  thumbnail?: ProjectScreen;
   screens: ProjectScreen[];
   details: ProjectCaseStudyDetails;
 };
@@ -62,6 +64,11 @@ const PROJECTS: PortfolioProject[] = [
       "An HR platform bringing team operations, onboarding, and approvals into one clear workspace.",
     tags: ["Product design", "HRMS", "Web app"],
     format: "desktop",
+    thumbnail: {
+      src: "/figma/cvm-hrms/cvm-thumbnail.jpg",
+      alt: "Core Volt Matrix HRMS dashboard and brand preview",
+      title: "Core Volt Matrix HRMS",
+    },
     details: PROJECT_CASE_STUDIES["cvm-hrm"],
     screens: [
       {
@@ -258,22 +265,37 @@ function ProjectCard({
           data-cursor="Read case study"
         >
           <div className="project-screen-stack">
-            {project.screens.map((screen, screenIndex) => (
+            {project.thumbnail ? (
               <Image
-                key={screen.src}
-                src={screen.src}
-                alt={screen.alt}
+                src={project.thumbnail.src}
+                alt={project.thumbnail.alt}
                 fill
                 sizes={
                   project.format === "desktop"
                     ? "(max-width: 700px) 100vw, 65vw"
                     : "(max-width: 700px) 100vw, 40vw"
                 }
-                className={`project-screen${activeScreen === screenIndex ? " is-active" : ""}`}
-                aria-hidden={activeScreen !== screenIndex}
-                priority={index === 0 && screenIndex === 0}
+                className="project-screen is-active"
+                priority={index === 0}
               />
-            ))}
+            ) : (
+              project.screens.map((screen, screenIndex) => (
+                <Image
+                  key={screen.src}
+                  src={screen.src}
+                  alt={screen.alt}
+                  fill
+                  sizes={
+                    project.format === "desktop"
+                      ? "(max-width: 700px) 100vw, 65vw"
+                      : "(max-width: 700px) 100vw, 40vw"
+                  }
+                  className={`project-screen${activeScreen === screenIndex ? " is-active" : ""}`}
+                  aria-hidden={activeScreen !== screenIndex}
+                  priority={index === 0 && screenIndex === 0}
+                />
+              ))
+            )}
           </div>
           <div className="project-visual-shade" aria-hidden="true" />
           {/* <span className="project-counter">
@@ -374,9 +396,7 @@ export default function PortfolioHome() {
       document.querySelectorAll<HTMLElement>("[data-parallax]"),
     );
     let frame = 0;
-    const state = new Map(
-      elements.map((element) => [element, 0]),
-    );
+    const state = new Map(elements.map((element) => [element, 0]));
 
     const update = () => {
       const viewportHeight = window.innerHeight;
@@ -403,11 +423,9 @@ export default function PortfolioHome() {
       <header className="portfolio-header">
         <PillNav
           logo={
-            <span
-              className="portfolio-mascot-nav-anchor"
-              data-mascot-nav
-              aria-hidden="true"
-            />
+            <span className="portfolio-mascot-nav-anchor" aria-hidden="true">
+              <GhostMascot shape="round" size={26} interactive />
+            </span>
           }
           logoAlt="Sunil Kumar Reddy, back to top"
           logoHref="#top"
@@ -432,34 +450,22 @@ export default function PortfolioHome() {
       <main className="portfolio-home" id="top">
         <div className="portfolio-shell">
           <section className="home-hero" aria-labelledby="home-title">
-            <Reveal className="home-hero-top">
-              {/* <p>Independent designer &amp; builder</p> */}
-              <span>
-                <i aria-hidden="true" />
-                Available for thoughtful collaborations
-              </span>
-            </Reveal>
             <Reveal className="home-hero-title" delay={100}>
               <div className="home-hero-name-row">
                 <h1 id="home-title">Sunil Kumar</h1>
-                <div
-                  className="home-hero-mascot-anchor"
-                  data-mascot-hero
-                  aria-hidden="true"
-                />
-                <HeroMusicPlayer />
+                <p>
+                  I make digital products feel clear, useful, and human — from
+                  the first sketch to the finished interface.
+                </p>
               </div>
             </Reveal>
             <Reveal className="home-hero-bottom" delay={200}>
-              <p>
-                I make digital products feel clear, useful, and human — from the
-                first sketch to the finished interface.
-              </p>
-              <ArjunaButton
+              <HeroMusicPlayer />
+              {/* <ArjunaButton
                 href="mailto:vsunilkumarvzg@gmail.com"
                 label="BOOK A CALL"
                 className="home-hero-cta"
-              />
+              /> */}
             </Reveal>
           </section>
 
@@ -506,10 +512,7 @@ export default function PortfolioHome() {
                 and thoughtful applications.
               </p>
             </Reveal>
-            <Reveal
-              className="branding-carousel-reveal"
-              delay={100}
-            >
+            <Reveal className="branding-carousel-reveal" delay={100}>
               <BrandingProjectsCarousel
                 onOpen={(project, origin, opener) =>
                   setActiveProject({
@@ -609,7 +612,7 @@ export default function PortfolioHome() {
               <ArjunaButton
                 href="mailto:vsunilkumarvzg@gmail.com"
                 label="LET'S TALK"
-                className="home-contact-cta"
+                className="arjuna-bento-cta"
               />
             </Reveal>
           </section>

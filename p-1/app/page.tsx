@@ -4,7 +4,6 @@ import { useCallback, useState } from "react";
 import PortfolioHome from "@/components/portfolio/PortfolioHome";
 import PortfolioPreloader from "@/components/portfolio/PortfolioPreloader";
 import CursorMorph from "@/components/portfolio/CursorMorph";
-import PortfolioMascotTransition from "@/components/portfolio/PortfolioMascotTransition";
 
 export default function HomePage() {
   const [ready, setReady] = useState(false);
@@ -13,7 +12,6 @@ export default function HomePage() {
   return (
     <>
       <CursorMorph />
-      <PortfolioMascotTransition />
       {!ready && <PortfolioPreloader onComplete={handleComplete} />}
       <div
         aria-hidden={!ready}

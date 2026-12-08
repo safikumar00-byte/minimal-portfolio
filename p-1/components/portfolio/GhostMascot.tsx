@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import "./GhostMascot.css";
 
 type GhostMascotProps = {
-  shape?: "ghost";
+  shape?: "ghost" | "round";
   size?: number;
   interactive?: boolean;
   state?: "idle";
@@ -41,8 +41,14 @@ export default function GhostMascot({
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
       const distance = Math.max(rect.width, 1);
-      const x = Math.max(-2.2, Math.min(2.2, ((event.clientX - centerX) / distance) * 5));
-      const y = Math.max(-2.2, Math.min(2.2, ((event.clientY - centerY) / distance) * 5));
+      const x = Math.max(
+        -2.2,
+        Math.min(2.2, ((event.clientX - centerX) / distance) * 5),
+      );
+      const y = Math.max(
+        -2.2,
+        Math.min(2.2, ((event.clientY - centerY) / distance) * 5),
+      );
 
       mascot.style.setProperty("--pupil-x", `${x}px`);
       mascot.style.setProperty("--pupil-y", `${y}px`);
@@ -53,7 +59,9 @@ export default function GhostMascot({
       mascot.style.setProperty("--pupil-y", "0px");
     };
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
     document.documentElement.addEventListener("mouseleave", reset);
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
@@ -85,7 +93,13 @@ export default function GhostMascot({
             <stop offset=".58" stopColor="#f3f3f5" />
             <stop offset="1" stopColor="#e4e4e8" />
           </linearGradient>
-          <radialGradient id="ghost-highlight" cx="0" cy="0" r="1" gradientTransform="translate(48 31) rotate(60) scale(67)">
+          <radialGradient
+            id="ghost-highlight"
+            cx="0"
+            cy="0"
+            r="1"
+            gradientTransform="translate(48 31) rotate(60) scale(67)"
+          >
             <stop stopColor="#fff" stopOpacity=".72" />
             <stop offset="1" stopColor="#fff" stopOpacity="0" />
           </radialGradient>
@@ -153,8 +167,8 @@ export default function GhostMascot({
           <g className="ghost-mascot__pupils">
             <ellipse cx="51" cy="55" rx="4.3" ry="6.3" fill="#08080c" />
             <ellipse cx="77" cy="55" rx="4.3" ry="6.3" fill="#08080c" />
-            <circle cx="49.5" cy="52.5" r="1.7" fill="#fff" />
-            <circle cx="75.5" cy="52.5" r="1.7" fill="#fff" />
+            <circle cx="49.5" cy="52.5" r="3" fill="#fff" />
+            <circle cx="75.5" cy="52.5" r="3" fill="#fff" />
           </g>
         </g>
       </svg>
