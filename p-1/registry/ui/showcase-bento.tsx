@@ -102,8 +102,57 @@ const featuredCards = [
   },
 ];
 
+const professionalExperience = [
+  {
+    role: "Graphic Designer",
+    organization: "TekWissen Software Pvt. Ltd.",
+    period: "Dec 2025 – Present",
+  },
+  {
+    role: "UI/UX Designer & Developer",
+    organization: "Intexm Media Private Limited",
+    period: "Jun 2023 – Apr 2025",
+  },
+  {
+    role: "Hospital Administration Assistant · Part-time",
+    organization: "Sagara Durga Hospital",
+    period: "Jan 2020 – Jun 2023",
+  },
+];
+
+const certifications = [
+  {
+    name: "Visual Communication Design for Digital Media",
+    issuer: "IIT Roorkee",
+    date: "October 2024",
+  },
+  {
+    name: "Introduction to Interaction Design",
+    issuer: "IIT Roorkee",
+    date: "November 2024",
+  },
+  {
+    name: "Design & Implementation of Human-Computer Interfaces",
+    issuer: "IIT Guwahati",
+    date: "November 2024",
+  },
+  {
+    name: "JavaScript Algorithms and Data Structures",
+    issuer: "freeCodeCamp",
+    date: "March 2023",
+  },
+  {
+    name: "Responsive Web Design",
+    issuer: "freeCodeCamp",
+    date: "January 2023",
+  },
+];
+
 export function ShowcaseBento({ className = "" }: ShowcaseBentoProps) {
   const [activeFeaturedIndex, setActiveFeaturedIndex] = useState(0);
+  const [careerView, setCareerView] = useState<"experience" | "certifications">(
+    "experience",
+  );
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [isPageVisible, setIsPageVisible] = useState(true);
@@ -144,12 +193,65 @@ export function ShowcaseBento({ className = "" }: ShowcaseBentoProps) {
       />
 
       <article className="showcase-bento__card showcase-bento__card--count">
-        <strong>3+</strong>
-        <p>Years of experience</p>
-        <span>
-          UI/UX, graphic design, frontend development, fintech, and enterprise
-          product experiences.
-        </span>
+        <div className="showcase-bento__career-heading">
+          <div>
+            <p>Career snapshot</p>
+            <h3>Experience &amp; credentials</h3>
+          </div>
+          <div
+            className={`showcase-bento__career-tabs${careerView === "certifications" ? " is-certifications" : ""}`}
+            role="group"
+            aria-label="Career information"
+          >
+            <span className="showcase-bento__career-indicator" aria-hidden="true" />
+            <button
+              type="button"
+              aria-pressed={careerView === "experience"}
+              onClick={() => setCareerView("experience")}
+            >
+              Experience
+            </button>
+            <button
+              type="button"
+              aria-pressed={careerView === "certifications"}
+              onClick={() => setCareerView("certifications")}
+            >
+              Certifications
+            </button>
+          </div>
+        </div>
+
+        {careerView === "experience" ? (
+          <ul
+            className="showcase-bento__career-list"
+            aria-label="Professional experience"
+          >
+            {professionalExperience.map((item) => (
+              <li key={item.organization}>
+                <h4>{item.role}</h4>
+                <div>
+                  <span>{item.organization}</span>
+                  <span className="showcase-bento__career-date">{item.period}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul
+            className="showcase-bento__career-list showcase-bento__career-list--certifications"
+            aria-label="Certifications"
+          >
+            {certifications.map((item) => (
+              <li key={item.name}>
+                <h4>{item.name}</h4>
+                <div>
+                  <span>{item.issuer}</span>
+                  <span className="showcase-bento__career-date">{item.date}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
       </article>
 
       <div className="showcase-bento__right">
