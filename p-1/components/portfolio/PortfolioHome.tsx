@@ -277,8 +277,6 @@ function ProjectCard({
       <article className={`project-card project-card--${project.slug}`}>
         <div
           className={`project-visual project-visual--${project.format} project-visual--${project.slug}`}
-          data-parallax
-          data-parallax-speed="0.055"
           data-cursor="Read case study"
         >
           <div className="project-screen-stack">
@@ -441,7 +439,7 @@ export default function PortfolioHome() {
         <PillNav
           logo={
             <span className="portfolio-mascot-nav-anchor" aria-hidden="true">
-              <GhostMascot shape="round" size={26} interactive />
+              <GhostMascot shape="avatar" size={26} interactive />
             </span>
           }
           logoAlt="Sunil Kumar Reddy, back to top"

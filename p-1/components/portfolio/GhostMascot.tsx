@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import "./GhostMascot.css";
 
 type GhostMascotProps = {
-  shape?: "ghost" | "round";
+  shape?: "ghost" | "round" | "avatar";
   size?: number;
   interactive?: boolean;
   state?: "idle";
@@ -41,22 +41,23 @@ export default function GhostMascot({
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height / 2;
       const distance = Math.max(rect.width, 1);
+      const viewBoxScale = 128 / distance;
       const x = Math.max(
         -2.2,
         Math.min(2.2, ((event.clientX - centerX) / distance) * 5),
-      );
+      ) * viewBoxScale;
       const y = Math.max(
         -2.2,
         Math.min(2.2, ((event.clientY - centerY) / distance) * 5),
-      );
+      ) * viewBoxScale;
 
-      mascot.style.setProperty("--pupil-x", `${x}px`);
-      mascot.style.setProperty("--pupil-y", `${y}px`);
+      mascot.style.setProperty("--eye-x", `${x}px`);
+      mascot.style.setProperty("--eye-y", `${y}px`);
     };
 
     const reset = () => {
-      mascot.style.setProperty("--pupil-x", "0px");
-      mascot.style.setProperty("--pupil-y", "0px");
+      mascot.style.setProperty("--eye-x", "0px");
+      mascot.style.setProperty("--eye-y", "0px");
     };
 
     window.addEventListener("pointermove", handlePointerMove, {
@@ -162,13 +163,9 @@ export default function GhostMascot({
         )}
 
         <g className="ghost-mascot__eyes">
-          <ellipse cx="51" cy="55" rx="7.5" ry="9.5" fill="#17171d" />
-          <ellipse cx="77" cy="55" rx="7.5" ry="9.5" fill="#17171d" />
-          <g className="ghost-mascot__pupils">
-            <ellipse cx="51" cy="55" rx="4.3" ry="6.3" fill="#08080c" />
-            <ellipse cx="77" cy="55" rx="4.3" ry="6.3" fill="#08080c" />
-            <circle cx="49.5" cy="52.5" r="3" fill="#fff" />
-            <circle cx="75.5" cy="52.5" r="3" fill="#fff" />
+          <g className="ghost-mascot__eye-blink">
+            <ellipse cx="51" cy="55" rx="7.5" ry="9.5" fill="#08080c" />
+            <ellipse cx="77" cy="55" rx="7.5" ry="9.5" fill="#08080c" />
           </g>
         </g>
       </svg>

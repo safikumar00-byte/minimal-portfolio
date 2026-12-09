@@ -17,6 +17,25 @@
     0 2px 6px rgba(24, 24, 27, 0.12);
 }
 
+.ghost-mascot[data-shape="avatar"] {
+  overflow: hidden;
+  border: 1px solid rgba(48, 113, 134, 0.18);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 34% 23%,
+      rgba(255, 255, 255, 0.96),
+      rgba(232, 249, 255, 0.78) 34%,
+      transparent 68%
+    ),
+    linear-gradient(145deg, #c5f0ff 4%, #91dff6 54%, #62bfdf 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.75),
+    inset 0 -2px 4px rgba(35, 122, 153, 0.18),
+    0 2px 6px rgba(24, 82, 103, 0.18);
+  animation: profile-avatar-float 4.8s ease-in-out infinite;
+}
+
 .portfolio-mascot-nav-anchor {
   display: grid;
   width: 26px;
@@ -42,10 +61,29 @@
   display: none;
 }
 
+.ghost-mascot[data-shape="avatar"] .ghost-mascot__art > path,
+.ghost-mascot[data-shape="avatar"] .ghost-mascot__art > rect {
+  display: none;
+}
+
 .ghost-mascot[data-shape="round"] .ghost-mascot__eyes {
   transform-box: view-box;
   transform-origin: center;
-  transform: translateY(9px) scale(2.1);
+  transform: translate(var(--eye-x, 0px), calc(9px + var(--eye-y, 0px)))
+    scale(2.1);
+}
+
+.ghost-mascot[data-shape="avatar"] .ghost-mascot__eyes {
+  transform-box: view-box;
+  transform-origin: center;
+  transform: translate(var(--eye-x, 0px), calc(9px + var(--eye-y, 0px)))
+    scale(2.1);
+}
+
+.ghost-mascot[data-shape="avatar"] .ghost-mascot__eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: profile-avatar-blink 5.6s ease-in-out infinite;
 }
 
 .ghost-mascot__body {
@@ -54,9 +92,10 @@
   animation: ghost-mascot-float 3.2s ease-in-out infinite;
 }
 
-.ghost-mascot__pupils {
-  transform: translate(var(--pupil-x, 0px), var(--pupil-y, 0px));
-  transition: transform 90ms ease-out;
+.ghost-mascot__eyes {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 110ms ease-out;
 }
 
 @keyframes ghost-mascot-float {
@@ -69,12 +108,35 @@
   }
 }
 
+@keyframes profile-avatar-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-1px) rotate(1.5deg);
+  }
+}
+
+@keyframes profile-avatar-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.12);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ghost-mascot__body {
+  .ghost-mascot__body,
+  .ghost-mascot[data-shape="avatar"],
+  .ghost-mascot[data-shape="avatar"] .ghost-mascot__eye-blink {
     animation: none;
   }
 
-  .ghost-mascot__pupils {
+  .ghost-mascot__eyes {
     transition: none;
   }
 }
