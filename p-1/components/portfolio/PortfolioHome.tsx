@@ -19,6 +19,14 @@ import { LANDING_PAGES } from "@/components/portfolio/landing-page-data";
 import ProductDetailsModal from "@/components/portfolio/ProductDetailsModal";
 import HeroMusicPlayer from "@/components/portfolio/HeroMusicPlayer";
 import ArjunaButton from "@/components/portfolio/ArjunaButton";
+import {
+  SiAirbnb,
+  SiFigma,
+  SiFramer,
+  SiLottiefiles,
+  SiReact,
+  SiTailwindcss,
+} from "react-icons/si";
 import type { BrandingProject } from "@/components/portfolio/branding-projects";
 import {
   PROJECT_CASE_STUDIES,
@@ -53,6 +61,15 @@ const NAV_ITEMS: PillNavItem[] = [
   { label: "Landing pages", href: "#landing-pages" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
+];
+
+const PORTFOLIO_STICKERS = [
+  { name: "Figma", Icon: SiFigma, position: "figma" },
+  { name: "Airbnb", Icon: SiAirbnb, position: "airbnb" },
+  { name: "React", Icon: SiReact, position: "react" },
+  { name: "Framer", Icon: SiFramer, position: "framer" },
+  { name: "Tailwind CSS", Icon: SiTailwindcss, position: "tailwind" },
+  { name: "LottieFiles", Icon: SiLottiefiles, position: "lottie" },
 ];
 
 const PROJECTS: PortfolioProject[] = [
@@ -448,6 +465,16 @@ export default function PortfolioHome() {
       </header>
 
       <main className="portfolio-home" id="top">
+        {/* <div className="portfolio-sticker-field" aria-hidden="true">
+          {PORTFOLIO_STICKERS.map(({ name, Icon, position }) => (
+            <span
+              className={`portfolio-tool-sticker portfolio-tool-sticker--${position}`}
+              key={name}
+            >
+              <Icon />
+            </span>
+          ))}
+        </div> */}
         <div className="portfolio-shell">
           <section className="home-hero" aria-labelledby="home-title">
             <Reveal className="home-hero-title" delay={100}>
